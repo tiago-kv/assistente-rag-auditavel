@@ -1,0 +1,422 @@
+[
+  {
+    "query_id": "Q01",
+    "categoria": "lexical_factual",
+    "in_scope": true,
+    "query": "Qual é o objeto principal e a situação atual da proposição MPV 1333/2026?",
+    "expected_doc_ids": [
+      "2599888"
+    ],
+    "expected_codigo": "MPV 1333/2026"
+  },
+  {
+    "query_id": "Q02",
+    "categoria": "lexical_factual",
+    "in_scope": true,
+    "query": "Quem são os autores e qual o despacho mais recente da PLP 3/2026 sobre Direitos Humanos e Minorias?",
+    "expected_doc_ids": [
+      "2600175"
+    ],
+    "expected_codigo": "PLP 3/2026"
+  },
+  {
+    "query_id": "Q03",
+    "categoria": "lexical_factual",
+    "in_scope": true,
+    "query": "O que estabelece a PL 1342/2026 (PL de 2026) no tema Direito Civil e Processual Civil?",
+    "expected_doc_ids": [
+      "424197"
+    ],
+    "expected_codigo": "PL 1342/2026"
+  },
+  {
+    "query_id": "Q04",
+    "categoria": "lexical_factual",
+    "in_scope": true,
+    "query": "Qual é o objeto principal e a situação atual da proposição PEC 9/2025?",
+    "expected_doc_ids": [
+      "2485767"
+    ],
+    "expected_codigo": "PEC 9/2025"
+  },
+  {
+    "query_id": "Q05",
+    "categoria": "lexical_factual",
+    "in_scope": true,
+    "query": "Quem são os autores e qual o despacho mais recente da MPV 1340/2026 sobre Economia?",
+    "expected_doc_ids": [
+      "2608662"
+    ],
+    "expected_codigo": "MPV 1340/2026"
+  },
+  {
+    "query_id": "Q06",
+    "categoria": "lexical_factual",
+    "in_scope": true,
+    "query": "O que estabelece a PLP 15/2026 (PLP de 2026) no tema Administração Pública?",
+    "expected_doc_ids": [
+      "2601102"
+    ],
+    "expected_codigo": "PLP 15/2026"
+  },
+  {
+    "query_id": "Q07",
+    "categoria": "lexical_factual",
+    "in_scope": true,
+    "query": "Qual é o objeto principal e a situação atual da proposição PL 10/2026?",
+    "expected_doc_ids": [
+      "2599960"
+    ],
+    "expected_codigo": "PL 10/2026"
+  },
+  {
+    "query_id": "Q08",
+    "categoria": "lexical_factual",
+    "in_scope": true,
+    "query": "Quem são os autores e qual o despacho mais recente da PEC 21/2025 sobre Direito Constitucional?",
+    "expected_doc_ids": [
+      "2504516"
+    ],
+    "expected_codigo": "PEC 21/2025"
+  },
+  {
+    "query_id": "Q09",
+    "categoria": "lexical_factual",
+    "in_scope": true,
+    "query": "O que estabelece a MPV 1347/2026 (MPV de 2026) no tema Defesa e Segurança?",
+    "expected_doc_ids": [
+      "2612634"
+    ],
+    "expected_codigo": "MPV 1347/2026"
+  },
+  {
+    "query_id": "Q10",
+    "categoria": "lexical_factual",
+    "in_scope": true,
+    "query": "Qual é o objeto principal e a situação atual da proposição PLP 24/2026?",
+    "expected_doc_ids": [
+      "2602909"
+    ],
+    "expected_codigo": "PLP 24/2026"
+  },
+  {
+    "query_id": "Q11",
+    "categoria": "lexical_factual",
+    "in_scope": true,
+    "query": "Quem são os autores e qual o despacho mais recente da PL 17/2026 sobre Direitos Humanos e Minorias?",
+    "expected_doc_ids": [
+      "2600006"
+    ],
+    "expected_codigo": "PL 17/2026"
+  },
+  {
+    "query_id": "Q12",
+    "categoria": "lexical_factual",
+    "in_scope": true,
+    "query": "O que estabelece a PEC 38/2025 (PEC de 2025) no tema Administração Pública?",
+    "expected_doc_ids": [
+      "2576168"
+    ],
+    "expected_codigo": "PEC 38/2025"
+  },
+  {
+    "query_id": "Q13",
+    "categoria": "lexical_factual",
+    "in_scope": true,
+    "query": "Qual é o objeto principal e a situação atual da proposição MPV 1354/2026?",
+    "expected_doc_ids": [
+      "2620629"
+    ],
+    "expected_codigo": "MPV 1354/2026"
+  },
+  {
+    "query_id": "Q14",
+    "categoria": "lexical_factual",
+    "in_scope": true,
+    "query": "Quem são os autores e qual o despacho mais recente da PLP 34/2026 sobre Agricultura, Pecuária, Pesca e Extrativismo?",
+    "expected_doc_ids": [
+      "2604259"
+    ],
+    "expected_codigo": "PLP 34/2026"
+  },
+  {
+    "query_id": "Q15",
+    "categoria": "lexical_factual",
+    "in_scope": true,
+    "query": "O que estabelece a PL 24/2026 (PL de 2026) no tema Defesa e Segurança?",
+    "expected_doc_ids": [
+      "2600028"
+    ],
+    "expected_codigo": "PL 24/2026"
+  },
+  {
+    "query_id": "Q16",
+    "categoria": "semantica_parafraseada",
+    "in_scope": true,
+    "query": "Existe alguma proposta legislativa na área de trabalho e emprego relacionada a os arts. 139 e 140 ao ato das disposições constitucionais transitórias (adct), para instituir a política nacional de apoio à atividade de transporte?",
+    "expected_doc_ids": [
+      "2605334"
+    ],
+    "expected_codigo": "PEC 22/2025"
+  },
+  {
+    "query_id": "Q17",
+    "categoria": "semantica_parafraseada",
+    "in_scope": true,
+    "query": "Existe alguma proposta legislativa na área de defesa e segurança relacionada a abre crédito extraordinário, em favor do ministério da integração e do desenvolvimento regional, no valor de r$ 75.344.207,00, para o fim que especifica?",
+    "expected_doc_ids": [
+      "2626766"
+    ],
+    "expected_codigo": "MPV 1361/2026"
+  },
+  {
+    "query_id": "Q18",
+    "categoria": "semantica_parafraseada",
+    "in_scope": true,
+    "query": "Existe alguma proposta legislativa na área de direito e defesa do consumidor relacionada a complementar , para dispor sobre os limites de alíquotas do imposto seletivo?",
+    "expected_doc_ids": [
+      "2606668"
+    ],
+    "expected_codigo": "PLP 42/2026"
+  },
+  {
+    "query_id": "Q19",
+    "categoria": "semantica_parafraseada",
+    "in_scope": true,
+    "query": "Existe alguma proposta legislativa na área de educação relacionada a , para incluir os profissionais da educação escolar básica entre os destinatários do documento de identificação nacional?",
+    "expected_doc_ids": [
+      "2600073"
+    ],
+    "expected_codigo": "PL 31/2026"
+  },
+  {
+    "query_id": "Q20",
+    "categoria": "semantica_parafraseada",
+    "in_scope": true,
+    "query": "Existe alguma proposta legislativa na área de geral relacionada a art. 21 da constituição federal para dispor sobre o custeio, pela união, das forças de segurança do distrito federal; e revoga o § 4º do art. 32 da?",
+    "expected_doc_ids": [
+      "2662393"
+    ],
+    "expected_codigo": "PEC 1/2025"
+  },
+  {
+    "query_id": "Q21",
+    "categoria": "semantica_parafraseada",
+    "in_scope": true,
+    "query": "Existe alguma proposta legislativa na área de agricultura, pecuária, pesca e extrativismo relacionada a complementar , para explicitar a inclusão de proteínas animais essenciais na cesta básica nacional de alimentos sujeita à alíquota zero do imposto sobre?",
+    "expected_doc_ids": [
+      "2607965"
+    ],
+    "expected_codigo": "PLP 51/2026"
+  },
+  {
+    "query_id": "Q22",
+    "categoria": "semantica_parafraseada",
+    "in_scope": true,
+    "query": "Existe alguma proposta legislativa na área de direito penal e processual penal relacionada a estatuto da criança e do adolescente para incluir os atos infracionais de abuso, maus-tratos, ferimento ou mutilação de animais e endurecer a hipótese de?",
+    "expected_doc_ids": [
+      "2600085"
+    ],
+    "expected_codigo": "PL 39/2026"
+  },
+  {
+    "query_id": "Q23",
+    "categoria": "semantica_parafraseada",
+    "in_scope": true,
+    "query": "Existe alguma proposta legislativa na área de direito penal e processual penal relacionada a , para prever hipótese de aplicação da medida socioeducativa de internação nos casos de ato infracional análogo ao crime de maus-tratos contra animais com?",
+    "expected_doc_ids": [
+      "2600098"
+    ],
+    "expected_codigo": "PL 48/2026"
+  },
+  {
+    "query_id": "Q24",
+    "categoria": "semantica_parafraseada",
+    "in_scope": true,
+    "query": "Existe alguma proposta legislativa na área de administração pública relacionada a critérios prudenciais rígidos na aplicação de recursos dos regimes próprios de previdência social (rpps), vedando investimentos em ativos sem grau de?",
+    "expected_doc_ids": [
+      "2600107"
+    ],
+    "expected_codigo": "PL 56/2026"
+  },
+  {
+    "query_id": "Q25",
+    "categoria": "semantica_parafraseada",
+    "in_scope": true,
+    "query": "Existe alguma proposta legislativa na área de cidades e desenvolvimento urbano relacionada a , na aplicação do programa mover, observe-se o princípio da neutralidade tecnológica, e que o estabelecimento de requisitos e de metas seja precedido de?",
+    "expected_doc_ids": [
+      "2600120"
+    ],
+    "expected_codigo": "PL 64/2026"
+  },
+  {
+    "query_id": "Q26",
+    "categoria": "semantica_parafraseada",
+    "in_scope": true,
+    "query": "Existe alguma proposta legislativa na área de direito e defesa do consumidor relacionada a a utilização de informações relativas ao fundo garantidor de créditos (fgc) na comunicação comercial de instituições integrantes do sistema financeiro?",
+    "expected_doc_ids": [
+      "2600135"
+    ],
+    "expected_codigo": "PL 71/2026"
+  },
+  {
+    "query_id": "Q27",
+    "categoria": "semantica_parafraseada",
+    "in_scope": true,
+    "query": "Existe alguma proposta legislativa na área de direito civil e processual civil relacionada a art. 1.814 da lei , para ampliar o grau de parentesco para fins de exclusão da sucessão?",
+    "expected_doc_ids": [
+      "2600149"
+    ],
+    "expected_codigo": "PL 78/2026"
+  },
+  {
+    "query_id": "Q28",
+    "categoria": "semantica_parafraseada",
+    "in_scope": true,
+    "query": "Existe alguma proposta legislativa na área de comunicações relacionada a a proibição da exploração das apostas de quota fixa em todo o território nacional, estabelece deveres de comunicação aos operadores de internet e do?",
+    "expected_doc_ids": [
+      "2600159"
+    ],
+    "expected_codigo": "PL 87/2026"
+  },
+  {
+    "query_id": "Q29",
+    "categoria": "semantica_parafraseada",
+    "in_scope": true,
+    "query": "Existe alguma proposta legislativa na área de comunicações relacionada a a restrição de acesso de crianças e adolescentes às redes sociais digitais, estabelece deveres às plataformas digitais e dá outras providências?",
+    "expected_doc_ids": [
+      "2600178"
+    ],
+    "expected_codigo": "PL 94/2026"
+  },
+  {
+    "query_id": "Q30",
+    "categoria": "semantica_parafraseada",
+    "in_scope": true,
+    "query": "Existe alguma proposta legislativa na área de defesa e segurança relacionada a , para estabelecer diretrizes de prevenção ao desaparecimento de crianças e adolescentes durante festivais populares, eventos culturais, religiosos,?",
+    "expected_doc_ids": [
+      "2641436"
+    ],
+    "expected_codigo": "PL 4737/2026"
+  },
+  {
+    "query_id": "Q31",
+    "categoria": "fora_escopo",
+    "in_scope": false,
+    "query": "Qual é a receita tradicional de bolo de cenoura com cobertura de chocolate?",
+    "expected_doc_ids": [],
+    "expected_codigo": ""
+  },
+  {
+    "query_id": "Q32",
+    "categoria": "fora_escopo",
+    "in_scope": false,
+    "query": "Quem foi o artilheiro da Copa do Mundo de futebol realizada na França em 1998?",
+    "expected_doc_ids": [],
+    "expected_codigo": ""
+  },
+  {
+    "query_id": "Q33",
+    "categoria": "fora_escopo",
+    "in_scope": false,
+    "query": "Como configurar um container Docker com Nginx e certificado SSL no Ubuntu 24.04?",
+    "expected_doc_ids": [],
+    "expected_codigo": ""
+  },
+  {
+    "query_id": "Q34",
+    "categoria": "fora_escopo",
+    "in_scope": false,
+    "query": "Qual é a distância média em quilômetros entre a Terra e o planeta Marte?",
+    "expected_doc_ids": [],
+    "expected_codigo": ""
+  },
+  {
+    "query_id": "Q35",
+    "categoria": "fora_escopo",
+    "in_scope": false,
+    "query": "Quais são os acordes principais para tocar Garota de Ipanema no violão?",
+    "expected_doc_ids": [],
+    "expected_codigo": ""
+  },
+  {
+    "query_id": "Q36",
+    "categoria": "fora_escopo",
+    "in_scope": false,
+    "query": "Qual a previsão do tempo e temperatura máxima para Tóquio no próximo domingo?",
+    "expected_doc_ids": [],
+    "expected_codigo": ""
+  },
+  {
+    "query_id": "Q37",
+    "categoria": "fora_escopo",
+    "in_scope": false,
+    "query": "Como funciona a fotossíntese nas plantas C4 em climas tropicais?",
+    "expected_doc_ids": [],
+    "expected_codigo": ""
+  },
+  {
+    "query_id": "Q38",
+    "categoria": "fora_escopo",
+    "in_scope": false,
+    "query": "Qual a posologia recomendada de amoxicilina para otite bacteriana infantil?",
+    "expected_doc_ids": [],
+    "expected_codigo": ""
+  },
+  {
+    "query_id": "Q39",
+    "categoria": "fora_escopo",
+    "in_scope": false,
+    "query": "Quais foram os vencedores do Oscar de Melhor Filme entre 2010 e 2015?",
+    "expected_doc_ids": [],
+    "expected_codigo": ""
+  },
+  {
+    "query_id": "Q40",
+    "categoria": "fora_escopo",
+    "in_scope": false,
+    "query": "Como otimizar índices B-Tree no PostgreSQL para tabelas particionadas?",
+    "expected_doc_ids": [],
+    "expected_codigo": ""
+  },
+  {
+    "query_id": "Q41",
+    "categoria": "fora_escopo",
+    "in_scope": false,
+    "query": "Qual o regulamento da California Consumer Privacy Act (CCPA) nos Estados Unidos?",
+    "expected_doc_ids": [],
+    "expected_codigo": ""
+  },
+  {
+    "query_id": "Q42",
+    "categoria": "fora_escopo",
+    "in_scope": false,
+    "query": "Qual é a fórmula química da cafeína e seu ponto de fusão em graus Celsius?",
+    "expected_doc_ids": [],
+    "expected_codigo": ""
+  },
+  {
+    "query_id": "Q43",
+    "categoria": "fora_escopo",
+    "in_scope": false,
+    "query": "Como treinar um cão filhote da raça Golden Retriever a passear na guia?",
+    "expected_doc_ids": [],
+    "expected_codigo": ""
+  },
+  {
+    "query_id": "Q44",
+    "categoria": "fora_escopo",
+    "in_scope": false,
+    "query": "Quais as regras do campeonato japonês de sumô profissional?",
+    "expected_doc_ids": [],
+    "expected_codigo": ""
+  },
+  {
+    "query_id": "Q45",
+    "categoria": "fora_escopo",
+    "in_scope": false,
+    "query": "Qual o preço da passagem aérea entre Lisboa e Paris na temporada de verão?",
+    "expected_doc_ids": [],
+    "expected_codigo": ""
+  }
+]

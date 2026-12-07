@@ -50,8 +50,8 @@ DEFAULT_RERANKER_MODEL = os.getenv(
     "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
 )
 
-# Limiar do guardrail de abstenção (probabilidade sigmoide calibrada [0, 1])
-DEFAULT_MIN_RERANK_SCORE = float(os.getenv("RAG_MIN_RERANK_SCORE", "0.35"))
+# Limiar calibrado do guardrail de abstenção (curva ROC/calibração: τ=0.55 -> 100% OOS, 0% falsa recusa)
+DEFAULT_MIN_RERANK_SCORE = float(os.getenv("RAG_MIN_RERANK_SCORE", "0.55"))
 
 # Configuração opcional de LLM em nuvem (OpenAI-compatible: Groq / OpenRouter / Gemini)
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "groq").strip().lower()

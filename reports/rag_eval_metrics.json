@@ -1,0 +1,369 @@
+{
+  "corpus": {
+    "total_documentos": 220,
+    "total_chunks_padrao": 1005,
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "reranker_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+  },
+  "eval_dataset": {
+    "total_perguntas": 45,
+    "lexical_factual": 15,
+    "semantica_parafraseada": 15,
+    "fora_escopo": 15
+  },
+  "retrieval_benchmark": {
+    "n_in_scope": 30,
+    "overall": [
+      {
+        "modo": "bm25",
+        "hit_at_1": 1.0,
+        "hit_at_3": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "latencia_media_ms": 46.7
+      },
+      {
+        "modo": "vector",
+        "hit_at_1": 0.6,
+        "hit_at_3": 0.6667,
+        "hit_at_5": 0.6667,
+        "mrr_at_5": 0.6333,
+        "ndcg_at_5": 0.6421,
+        "latencia_media_ms": 42.9
+      },
+      {
+        "modo": "hybrid_rrf",
+        "hit_at_1": 0.7333,
+        "hit_at_3": 0.9,
+        "hit_at_5": 0.9333,
+        "mrr_at_5": 0.8194,
+        "ndcg_at_5": 0.8485,
+        "latencia_media_ms": 46.7
+      },
+      {
+        "modo": "hybrid_rerank",
+        "hit_at_1": 0.9,
+        "hit_at_3": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.9444,
+        "ndcg_at_5": 0.9587,
+        "latencia_media_ms": 3901.9
+      }
+    ],
+    "by_category": {
+      "lexical_factual": [
+        {
+          "modo": "bm25",
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "modo": "vector",
+          "hit_at_1": 0.2667,
+          "hit_at_5": 0.3333,
+          "mrr_at_5": 0.3,
+          "ndcg_at_5": 0.3087
+        },
+        {
+          "modo": "hybrid_rrf",
+          "hit_at_1": 0.4667,
+          "hit_at_5": 0.8667,
+          "mrr_at_5": 0.6389,
+          "ndcg_at_5": 0.697
+        },
+        {
+          "modo": "hybrid_rerank",
+          "hit_at_1": 0.8667,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.9222,
+          "ndcg_at_5": 0.9421
+        }
+      ],
+      "semantica_parafraseada": [
+        {
+          "modo": "bm25",
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "modo": "vector",
+          "hit_at_1": 0.9333,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.9667,
+          "ndcg_at_5": 0.9754
+        },
+        {
+          "modo": "hybrid_rrf",
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        {
+          "modo": "hybrid_rerank",
+          "hit_at_1": 0.9333,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.9667,
+          "ndcg_at_5": 0.9754
+        }
+      ]
+    },
+    "error_cases_hybrid_rerank": [
+      {
+        "query_id": "Q06",
+        "categoria": "lexical_factual",
+        "query": "O que estabelece a PLP 15/2026 (PLP de 2026) no tema Administração Pública?",
+        "expected_codigo": "PLP 15/2026",
+        "top1_codigo": "PL 15/2026",
+        "top1_rerank_score": 1.0,
+        "hit_at_5": true
+      },
+      {
+        "query_id": "Q07",
+        "categoria": "lexical_factual",
+        "query": "Qual é o objeto principal e a situação atual da proposição PL 10/2026?",
+        "expected_codigo": "PL 10/2026",
+        "top1_codigo": "PLP 10/2026",
+        "top1_rerank_score": 0.9998,
+        "hit_at_5": true
+      },
+      {
+        "query_id": "Q23",
+        "categoria": "semantica_parafraseada",
+        "query": "Existe alguma proposta legislativa na área de direito penal e processual penal relacionada a , para prever hipótese de aplicação da medida socioeducativa de internação nos casos de ato infracional análogo ao crime de maus-tratos contra animais com?",
+        "expected_codigo": "PL 48/2026",
+        "top1_codigo": "PL 10/2026",
+        "top1_rerank_score": 0.9992,
+        "hit_at_5": true
+      }
+    ]
+  },
+  "guardrail_and_grounding": {
+    "active_threshold": 0.35,
+    "active_summary": {
+      "threshold": 0.35,
+      "oos_abstention_rate": 0.9333,
+      "false_refusal_rate": 0.0,
+      "balanced_accuracy": 0.9667,
+      "citation_precision": 1.0,
+      "groundedness": 0.8547,
+      "in_scope_mean_score": 0.9997,
+      "in_scope_min_score": 0.998,
+      "oos_mean_score": 0.0326,
+      "oos_max_score": 0.464,
+      "in_scope_scores": [
+        0.9995,
+        0.9999,
+        0.9997,
+        0.9997,
+        0.9993,
+        1.0,
+        0.9998,
+        0.9999,
+        1.0,
+        0.9999,
+        0.9999,
+        1.0,
+        0.9999,
+        1.0,
+        1.0,
+        0.9999,
+        0.9984,
+        0.9996,
+        0.9997,
+        0.998,
+        0.9998,
+        0.9998,
+        0.9992,
+        0.9999,
+        0.9999,
+        0.9999,
+        0.9999,
+        1.0,
+        1.0,
+        0.9999
+      ],
+      "oos_scores": [
+        0.0001,
+        0.0051,
+        0.0001,
+        0.0073,
+        0.0009,
+        0.0027,
+        0.0002,
+        0.0021,
+        0.0015,
+        0.0001,
+        0.464,
+        0.0025,
+        0.0001,
+        0.0005,
+        0.0016
+      ]
+    },
+    "threshold_sweep": [
+      {
+        "threshold": 0.15,
+        "oos_abstention_rate": 0.9333,
+        "false_refusal_rate": 0.0,
+        "balanced_accuracy": 0.9667,
+        "citation_precision": 1.0,
+        "groundedness": 0.8547
+      },
+      {
+        "threshold": 0.25,
+        "oos_abstention_rate": 0.9333,
+        "false_refusal_rate": 0.0,
+        "balanced_accuracy": 0.9667,
+        "citation_precision": 1.0,
+        "groundedness": 0.8547
+      },
+      {
+        "threshold": 0.35,
+        "oos_abstention_rate": 0.9333,
+        "false_refusal_rate": 0.0,
+        "balanced_accuracy": 0.9667,
+        "citation_precision": 1.0,
+        "groundedness": 0.8547
+      },
+      {
+        "threshold": 0.45,
+        "oos_abstention_rate": 0.9333,
+        "false_refusal_rate": 0.0,
+        "balanced_accuracy": 0.9667,
+        "citation_precision": 1.0,
+        "groundedness": 0.8547
+      },
+      {
+        "threshold": 0.55,
+        "oos_abstention_rate": 1.0,
+        "false_refusal_rate": 0.0,
+        "balanced_accuracy": 1.0,
+        "citation_precision": 1.0,
+        "groundedness": 0.8547
+      },
+      {
+        "threshold": 0.65,
+        "oos_abstention_rate": 1.0,
+        "false_refusal_rate": 0.0,
+        "balanced_accuracy": 1.0,
+        "citation_precision": 1.0,
+        "groundedness": 0.8547
+      },
+      {
+        "threshold": 0.75,
+        "oos_abstention_rate": 1.0,
+        "false_refusal_rate": 0.0,
+        "balanced_accuracy": 1.0,
+        "citation_precision": 1.0,
+        "groundedness": 0.8547
+      }
+    ]
+  },
+  "chunking_sensitivity": [
+    {
+      "chunk_size": 350,
+      "chunk_overlap": 70,
+      "total_chunks": 1688,
+      "top_k": 3,
+      "hit_rate_at_k": 1.0,
+      "mrr_at_k": 0.9611,
+      "citation_precision": 1.0,
+      "groundedness": 0.8309,
+      "media_tokens_contexto": 156.5
+    },
+    {
+      "chunk_size": 350,
+      "chunk_overlap": 70,
+      "total_chunks": 1688,
+      "top_k": 5,
+      "hit_rate_at_k": 1.0,
+      "mrr_at_k": 0.9611,
+      "citation_precision": 1.0,
+      "groundedness": 0.8387,
+      "media_tokens_contexto": 257.4
+    },
+    {
+      "chunk_size": 350,
+      "chunk_overlap": 70,
+      "total_chunks": 1688,
+      "top_k": 8,
+      "hit_rate_at_k": 1.0,
+      "mrr_at_k": 0.9611,
+      "citation_precision": 1.0,
+      "groundedness": 0.8474,
+      "media_tokens_contexto": 396.6
+    },
+    {
+      "chunk_size": 600,
+      "chunk_overlap": 120,
+      "total_chunks": 1005,
+      "top_k": 3,
+      "hit_rate_at_k": 1.0,
+      "mrr_at_k": 0.9444,
+      "citation_precision": 1.0,
+      "groundedness": 0.8518,
+      "media_tokens_contexto": 204.1
+    },
+    {
+      "chunk_size": 600,
+      "chunk_overlap": 120,
+      "total_chunks": 1005,
+      "top_k": 5,
+      "hit_rate_at_k": 1.0,
+      "mrr_at_k": 0.9444,
+      "citation_precision": 1.0,
+      "groundedness": 0.8547,
+      "media_tokens_contexto": 335.6
+    },
+    {
+      "chunk_size": 600,
+      "chunk_overlap": 120,
+      "total_chunks": 1005,
+      "top_k": 8,
+      "hit_rate_at_k": 1.0,
+      "mrr_at_k": 0.9444,
+      "citation_precision": 1.0,
+      "groundedness": 0.8644,
+      "media_tokens_contexto": 536.7
+    },
+    {
+      "chunk_size": 900,
+      "chunk_overlap": 180,
+      "total_chunks": 761,
+      "top_k": 3,
+      "hit_rate_at_k": 1.0,
+      "mrr_at_k": 0.9611,
+      "citation_precision": 1.0,
+      "groundedness": 0.8553,
+      "media_tokens_contexto": 223.3
+    },
+    {
+      "chunk_size": 900,
+      "chunk_overlap": 180,
+      "total_chunks": 761,
+      "top_k": 5,
+      "hit_rate_at_k": 1.0,
+      "mrr_at_k": 0.9611,
+      "citation_precision": 1.0,
+      "groundedness": 0.8615,
+      "media_tokens_contexto": 367.6
+    },
+    {
+      "chunk_size": 900,
+      "chunk_overlap": 180,
+      "total_chunks": 761,
+      "top_k": 8,
+      "hit_rate_at_k": 1.0,
+      "mrr_at_k": 0.9611,
+      "citation_precision": 1.0,
+      "groundedness": 0.8696,
+      "media_tokens_contexto": 601.6
+    }
+  ]
+}
