@@ -1,0 +1,11 @@
+{
+  "gerado_em_utc": "2026-12-07T13:38:23Z",
+  "chunk_size": 600,
+  "chunk_overlap": 120,
+  "total_documentos": 220,
+  "total_chunks": 1005,
+  "media_chunks_por_doc": 4.57,
+  "media_tokens_por_chunk": 69.5,
+  "tamanho_docs_kb": 1047.76,
+  "tamanho_chunks_kb": 1596.14
+}

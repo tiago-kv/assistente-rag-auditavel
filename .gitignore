@@ -9,8 +9,9 @@ venv/
 data/raw/*
 !data/raw/.gitkeep
 
-# Indices vetoriais binarios / modelos pesados / caches locais
+# Indices vetoriais binarios / chunks derivados / modelos pesados / caches locais
 data/processed/index/
+data/processed/corpus_chunks.jsonl
 *.faiss
 *.index
 *.bin
