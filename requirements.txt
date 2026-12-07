@@ -1,0 +1,17 @@
+# Dependências serão fixadas com versões exatas no Papel 2 após criação do .venv Python 3.11
+requests
+truststore
+pandas
+numpy
+pyarrow
+rank-bm25
+sentence-transformers
+faiss-cpu
+scikit-learn
+matplotlib
+seaborn
+streamlit
+python-dotenv
+ipykernel
+jupyter
+pytest

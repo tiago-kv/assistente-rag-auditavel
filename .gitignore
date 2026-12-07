@@ -1,0 +1,37 @@
+# Ambientes virtuais e segredos (nunca versionar)
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Dados brutos baixados da API (reproduziveis via src/download_data.py)
+data/raw/*
+!data/raw/.gitkeep
+
+# Indices vetoriais binarios / modelos pesados / caches locais
+data/processed/index/
+*.faiss
+*.index
+*.bin
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.pkl
+*.joblib
+*.h5
+models/
+.cache/
+
+# Python / Jupyter / Testes / OS
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+.DS_Store
+Thumbs.db
+*.log
