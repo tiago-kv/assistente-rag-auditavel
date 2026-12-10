@@ -10,7 +10,7 @@ Assistente **RAG (Retrieval-Augmented Generation) Auditável** voltado para **Le
 - **Reranking Neural Local em CPU:** Cross-Encoder multilíngue (`mmarco-mMiniLMv2-L12-H384-v1`);
 - **Citações Obrigatórias por Trecho:** `[Fonte: CODIGO | DATA | Chunk N]` + link direto para a ficha oficial na Câmara;
 - **Guardrail de Abstenção Calibrado:** bloqueia perguntas fora da base (*"Não encontrei evidência suficiente nos documentos oficiais indexados..."*);
-- **Modo Dual + Deploy #1:** funciona **100% offline sem chave paga** (modo extrativo auditável) ou integrado a LLMs gratuitos em nuvem (**Groq / OpenRouter / Gemini** via `.env`), pronto para **Streamlit Community Cloud** / **Hugging Face Spaces**.
+- **Dois modos de geração:** funciona offline e sem chave paga (modo extrativo auditável) ou integrado a LLMs gratuitos em nuvem (**Groq / OpenRouter / Gemini** via `.env`); a interface em Streamlit roda no Streamlit Community Cloud ou no Hugging Face Spaces.
 
 ---
 
@@ -34,13 +34,13 @@ flowchart LR
 
 ---
 
-## Principais Resultados da Avaliação Quantitativa (45 Perguntas Curadas)
+## Resultados da Avaliação (45 Perguntas Curadas)
 
-| Pergunta de Engenharia / Negócio | Evidência Empírica (Corpus Real — 220 Proposições / 1.005 Chunks) |
+| Questão | Evidência (Corpus Real — 220 Proposições / 1.005 Chunks) |
 | :--- | :--- |
-| **Q1 — Busca Híbrida + Reranker vs Isolados** | A **Busca Vetorial isolada** cai para **`66,7%` Hit@5 (`33,3%` em códigos exatos)**; a **Busca Híbrida + Cross-Encoder Reranker** alcança **`100,0%` Hit@5**, **`100,0%` Hit@3**, **`MRR@5 = 0,9444`** e **`NDCG@5 = 0,9587`** (+33,3 p.p. em Hit@5 sobre Vetorial). |
-| **Q2 — Chunk Size & Top-K (Fidelidade vs Contexto)** | `chunk_size=600` (`1.005 chunks`) e `chunk_size=900` (`761 chunks`) com **`Top-K=5`** dominam a fronteira de Pareto: **`Citation Precision = 100,0%`**, **`Groundedness = 85,5%–86,2%`** usando apenas **`336–368 tokens`** (contra `602 tokens` em `Top-K=8`). |
-| **Q3 — Guardrail contra Alucinação** | Separação limpa entre perguntas válidas (`score mín = 0,998`) e fora do escopo (`média = 0,033`). No limiar calibrado **$\tau = 0{,}55$**, o guardrail atinge **`100,0%` de bloqueio fora do escopo (`15/15`, incluindo lei estrangeira CCPA)** com **`0,0%` de falsa recusa (`30/30`)**. |
+| **Busca Híbrida + Reranker vs Isolados** | A **Busca Vetorial isolada** cai para **`66,7%` Hit@5 (`33,3%` em códigos exatos)**; a **Busca Híbrida + Cross-Encoder Reranker** alcança **`100,0%` Hit@5**, **`100,0%` Hit@3**, **`MRR@5 = 0,9444`** e **`NDCG@5 = 0,9587`** (+33,3 p.p. em Hit@5 sobre Vetorial). |
+| **Chunk Size & Top-K (Fidelidade vs Contexto)** | `chunk_size=600` (`1.005 chunks`) e `chunk_size=900` (`761 chunks`) com **`Top-K=5`** dominam a fronteira de Pareto: **`Citation Precision = 100,0%`**, **`Groundedness = 85,5%–86,2%`** usando apenas **`336–368 tokens`** (contra `602 tokens` em `Top-K=8`). |
+| **Guardrail contra Alucinação** | Separação limpa entre perguntas válidas (`score mín = 0,998`) e fora do escopo (`média = 0,033`). No limiar calibrado **τ = 0,55**, o guardrail atinge **`100,0%` de bloqueio fora do escopo (`15/15`, incluindo lei estrangeira CCPA)** com **`0,0%` de falsa recusa (`30/30`)**. |
 
 ---
 
@@ -63,7 +63,7 @@ flowchart LR
 | **Híbrido + Cross-Encoder Reranker** | **90,0%** | **100,0%** | **100,0%** | **0,9444** | **0,9587** | 3.901,9 ms |
 | **BM25 Isolado (Lexical)** | 100,0% | 100,0% | 100,0% | 1,0000 | 1,0000 | 46,7 ms |
 
-> **Análise de Erros Transparente:** O domínio legislativo possui alta densidade de termos normativos e códigos (`PL`, `PLP`, `PEC`, `MPV`), onde o `BM25` brilha. Nos únicos 2 casos lexicais em que o Cross-Encoder não ficou em Rank #1 (ambos presentes no Top-5), houve troca entre `PL 15/2026` vs `PLP 15/2026` e `PL 10/2026` vs `PLP 10/2026`. Já a busca vetorial pura sozinha falhou em `66,7%` das consultas de código exato — comprovando que **RAG jurídico sem busca lexical é frágil**.
+> **Análise de Erros:** O domínio legislativo possui alta densidade de termos normativos e códigos (`PL`, `PLP`, `PEC`, `MPV`), onde o `BM25` brilha. Nos únicos 2 casos lexicais em que o Cross-Encoder não ficou em Rank #1 (ambos presentes no Top-5), houve troca entre `PL 15/2026` vs `PLP 15/2026` e `PL 10/2026` vs `PLP 10/2026`. Já a busca vetorial pura sozinha falhou em `66,7%` das consultas de código exato — comprovando que **RAG jurídico sem busca lexical é frágil**.
 
 ![Comparativo de Retrievers](reports/figures/04_eval_comparativo_retrievers.png)
 ![Trade-off de Chunking e Top-K](reports/figures/05_eval_chunking_topk_tradeoff.png)
@@ -76,19 +76,19 @@ flowchart LR
 
 ```text
 assistente-rag-auditavel/
-├── .github/workflows/ci.yml           # CI em Python 3.11 rodando pytest -v
+├── .github/workflows/ci.yml           # CI em Python 3.11 rodando python -m pytest -v
 ├── .env.example                       # Template opcional de API LLM (zero segredos)
 ├── data/
 │   ├── raw/                           # Ignorado no Git (coleta bruta da API Câmara)
 │   └── processed/
-│       ├── corpus_documentos.jsonl    # Corpus oficial leve (1,02 MB < 2 MB) p/ Deploy Cloud
+│       ├── corpus_documentos.jsonl    # Corpus oficial leve (1,02 MB, usado pelo app)
 │       ├── corpus_metadata.json       # Estatísticas de governança do corpus
 │       └── eval_dataset.json          # 45 perguntas curadas (lexical, semântica, fora escopo)
 ├── notebooks/
 │   ├── 01_eda.ipynb                   # Auditoria do corpus, temas e chunking
 │   └── 02_model.ipynb                 # Benchmark RAGAS-style, análise de erros e demo
 ├── reports/
-│   ├── figures/                       # 7 figuras executivas 300 DPI (01 a 07)
+│   ├── figures/                       # Gráficos de corpus e avaliação (01 a 07)
 │   └── rag_eval_metrics.json          # Métricas completas de retrieval, chunking e guardrail
 ├── src/
 │   ├── config.py                      # Caminhos portáteis pathlib + limiar calibrado τ=0,55
@@ -97,20 +97,20 @@ assistente-rag-auditavel/
 │   ├── retriever.py                   # BM25 + FAISS + RRF + Cross-Encoder Reranker
 │   ├── generator.py                   # Citações obrigatórias + guardrail + LLM/offline dual
 │   ├── evaluate.py                    # Suíte RAGAS-style (Hit@K, MRR, NDCG, Grounding, ROC)
-│   └── app.py                         # Aplicação Streamlit pronta para Deploy #1
+│   └── app.py                         # Interface Streamlit
 ├── tests/
 │   └── test_pipeline.py               # Testes sintéticos (portabilidade, RAG, guardrail, app)
 ├── DECISOES.md                        # Decisões arquiteturais e achados empíricos
-├── PLANO_EXECUCAO.md                  # Escopo e critérios de aceite
-├── RELATORIO_ENTREGA.md               # Balanço final e roteiro de publicação/deploy
+├── LICENSE
+├── pytest.ini
 └── requirements.txt                   # Dependências fixadas (Python 3.11)
 ```
 
 ---
 
-## 4. Como Executar Localmente e Fazer o Deploy Gratuito (Deploy #1)
+## 4. Como Rodar
 
-### Execução Local
+### Localmente
 ```bash
 git clone https://github.com/tiago-kv/assistente-rag-auditavel.git
 cd assistente-rag-auditavel
@@ -128,17 +128,11 @@ python -m src.download_data --force
 python -m src.ingest_chunk
 
 # Rodar testes automatizados (sem rede, < 10s)
-pytest -v
+python -m pytest -v
 
 # Iniciar o Assistente RAG no navegador (modo offline ou com LLM_API_KEY no .env)
 streamlit run src/app.py
 ```
 
-### Deploy Gratuito no Streamlit Community Cloud
-1. Suba o repositório para o GitHub (`tiago-kv/assistente-rag-auditavel`).
-2. Acesse **[share.streamlit.io](https://share.streamlit.io)** → **New app**:
-   - **Repository:** `tiago-kv/assistente-rag-auditavel`
-   - **Branch:** `main`
-   - **Main file path:** `src/app.py`
-3. *(Opcional)* Em **Advanced settings → Secrets**, adicione `LLM_API_KEY = "sua_chave_groq_ou_openrouter"` se quiser habilitar o modo LLM em nuvem (sem essa variável, o app já funciona integralmente no modo demo extrativo auditável).
-4. Clique em **Deploy** — o app lê `data/processed/corpus_documentos.jsonl` (1,02 MB), reconstrói o índice híbrido em memória com `@st.cache_resource` e disponibiliza a interface completa com citações expansíveis e painel de avaliação!
+### Publicação no Streamlit Community Cloud
+Em **[share.streamlit.io](https://share.streamlit.io)** → **New app**, aponte para este repositório (branch `main`, arquivo `src/app.py`). A chave `LLM_API_KEY` em **Advanced settings → Secrets** é opcional: sem ela o app funciona no modo extrativo. Na inicialização, o app lê `data/processed/corpus_documentos.jsonl` e reconstrói o índice híbrido em memória com `@st.cache_resource`.

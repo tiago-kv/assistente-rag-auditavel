@@ -26,4 +26,4 @@ jobs:
           pip install requests truststore pandas numpy pyarrow rank-bm25 scikit-learn streamlit python-dotenv pytest
 
       - name: Executar suíte pytest (corpus sintético, busca híbrida, citações e guardrail)
-        run: pytest -v
+        run: python -m pytest -v
